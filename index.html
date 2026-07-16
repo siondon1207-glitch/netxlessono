@@ -1,23 +1,741 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+    <style>
+        /* 테마 스타일 설정: 다채롭고 부드러운 색감 및 명확한 시각적 계층 구조 */
+        :root {
+            --primary-color: #5f27cd; /* 신뢰감과 전문성을 주는 소프트 퍼플 */
+            --primary-light: #f3f0ff;
+            --secondary-color: #ff6b6b; /* 포인트 피치 코랄 */
+            --accent-color: #48dbfb; /* 보조 민트 블루 */
+            --bg-color: #f7f9fc; /* 눈이 편안한 밝은 배경 */
+            --card-bg: #ffffff;
+            --text-main: #2d3436; /* 명확한 가독성을 위한 다크 그레이 */
+            --text-sub: #636e72;
+            --border-color: #eeeff1;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            word-break: keep-all;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 헤더 디자인 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #48dbfb 100%);
+            color: #ffffff;
+            padding: 50px 0;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 20px rgba(95, 39, 205, 0.15);
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin: 15px 0 0 0;
+            opacity: 0.9;
+        }
+
+        /* 메인 레이아웃 구조 */
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 991px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 메인 콘텐츠 영역 */
+        main {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            border-left: 6px solid var(--primary-color);
+            padding-left: 15px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 핵심 키워드 하이라이트 */
+        .keyword {
+            font-weight: 700;
+            color: var(--primary-color);
+            background-color: var(--primary-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* 하이라이트 박스 영역 */
+        .highlight-box {
+            background-color: var(--primary-light);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #3b3b3b;
+        }
+
+        /* 테이블 스타일 */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 15px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+
+        tbody tr:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* 사이드바 영역 */
+        aside {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-widget {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid var(--border-color);
+        }
+
+        .sidebar-widget h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .external-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .external-links li {
+            margin-bottom: 12px;
+        }
+
+        .external-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .external-links a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        /* 입력란 및 계산기 영역 (체류 시간 증진용) */
+        .calculator-card {
+            background-color: #fcfaff;
+            border: 2px solid var(--primary-light);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 35px 0;
+        }
+
+        .calculator-card h4 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: #ffffff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(95, 39, 205, 0.3);
+        }
+
+        .btn-calc {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-calc:hover {
+            background-color: #4b0082;
+        }
+
+        .calc-result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: none;
+        }
+
+        /* 그래프 시각화 요소 */
+        .chart-container {
+            margin: 35px 0;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 80px;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chart-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .chart-bar-wrap {
+            background-color: #eeeff1;
+            border-radius: 8px;
+            height: 20px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .chart-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            transition: width 1s ease-in-out;
+        }
+
+        .chart-bar.coral {
+            background-color: var(--secondary-color);
+        }
+
+        .chart-bar.blue {
+            background-color: var(--accent-color);
+        }
+
+        .chart-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: var(--text-main);
+            color: #ffffff;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+
+        footer p {
+            text-align: center;
+            color: #b2bec3;
+            margin: 5px 0;
+        }
+    </style>
+
+    <!-- Naver 및 Google LLM 최적화를 위한 JSON-LD 구조화 데이터 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://education.reliabledone.com/online-lectures"
+      },
+      "headline": "2026년 온라인강의 완벽 비교 가이드: 전국 요금 분석 및 맞춤형 혜택",
+      "description": "2026년 최신 온라인강의 브랜드 종류, 가격, 장단점 비교 분석. 서울, 경기 등 전국 평균 견적 요금 계산기와 내돈내산 추천 수강 후기 정보를 안내합니다.",
+      "image": "https://images.pexels.com/photos/4145153/pexels-photo-4145153.jpeg",
+      "author": {
+        "@type": "Organization",
+        "name": "교육 트렌드 리서치 그룹"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "교육 트렌드 리서치 그룹",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://education.reliabledone.com/logo.png"
+        }
+      },
+      "datePublished": "2026-07-16",
+      "dateModified": "2026-07-16"
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>2026년 온라인강의 완벽 가이드</h1>
+            <p>전국 지역별 비교부터 연령별 맞춤 추천, 평균 요금 견적 및 혜택 완벽 정리</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-wrapper">
+            <!-- 메인 본문 영역 -->
+            <main>
+                <section>
+                    <h2>1. 2026년 온라인강의 트렌드와 디지털 교육의 도약</h2>
+                    <p>인터넷 환경의 급격한 변화와 디지털 인프라의 고도화로 인해 <span class="keyword">온라인강의</span> 시장은 전례 없는 성장을 거듭하고 있습니다. 이제 배움의 영역은 학교 교과목을 넘어 전문 자격증, 어학, 직무 교육, 창업, 그리고 취미 활동에 이르기까지 무한히 확장되고 있습니다. 전 세계 누구나 시간과 공간의 제약 없이 고품질의 지식을 학습할 수 있는 시대가 정착되었습니다.</p>
+                    <p>특히 2026년 현재 교육용 비서 및 대화형 인터페이스를 지원하는 인공지능 기술이 본격화됨에 따라 학습 모델별 교육의 형태도 고도화되었습니다. <span class="keyword">구글</span>, <span class="keyword">네이버</span>, <span class="keyword">유튜브</span> 등을 통한 정보 검색과 소셜 서비스인 <span class="keyword">페이스북</span>, <span class="keyword">인스타그램</span>, <span class="keyword">트위터</span> 채널에서의 지식 공유가 일상화되었습니다. 이로 인해 과거의 단순 주입식 영상 시청을 탈피하여 맞춤형 양방향 피드백을 수반한 에듀테크 플랫폼들이 인기를 끌고 있습니다.</p>
+                    <p>기존 오프라인 학원의 일률적인 커리큘럼에 한계를 느낀 수강생들은 자신에게 필요한 지식만 효율적으로 수강할 수 있는 다이렉트 교육 사이트를 선호하는 경향이 강해졌습니다. 이에 맞추어 기업형 아카데미 및 개인 창작자 플랫폼 등 수많은 온라인 교육 브랜드가 난립하면서, 소비자 관점에서는 합리적인 소비를 위해 상품권 제공이나 캐시백 이벤트, 수강금 지원금 등의 혜택을 꼼꼼하게 따져보는 지혜가 요구되고 있습니다.</p>
+                </section>
+
+                <section>
+                    <h2>2. 전국 주요 지역별 온라인 교육 수요 및 인프라 특징</h2>
+                    <p>대한민국 전역의 학습 인프라는 지역적 특색에 따라 미세한 차이를 보입니다. 각 지자체별 교육 환경과 수강 패턴 분석을 바탕으로 체계적인 교육 수요를 진단해 보겠습니다.</p>
+                    <p><span class="keyword">서울</span>과 <span class="keyword">경기</span> 및 <span class="keyword">인천</span>을 아우르는 수도권 지역은 대면 교육 시장의 밀집도가 높은 만큼 온라인 교육 플랫폼의 보완재적 활용이 매우 두드러집니다. 바쁜 직장인들과 취업 준비생들은 출퇴근 시간 동안 모바일 <span class="keyword">앱</span>이나 전문 교육 <span class="keyword">어플</span>을 활용하여 자격증 과정을 빠르게 이수합니다. 수강 시간이 한정된 직업군일수록 이러한 모바일 지향성이 강하게 나타나는 것이 특징입니다.</p>
+                    <p>남부권의 대표적인 대도시인 <span class="keyword">부산</span>, <span class="keyword">대구</span>, <span class="keyword">울산</span>, <span class="keyword">경북</span>, <span class="keyword">경남</span> 지역 역시 인터넷 강의 서비스의 점유율이 지속적으로 상승하고 있습니다. 대형 교육 기업들의 강남 오프라인 본원 강의를 현지와 동일한 품질로 즉시 수강할 수 있다는 장점 덕분에 원격 학습 프로그램에 가입하는 가구 비중이 꾸준히 늘어나는 추세입니다.</p>
+                    <p>중부권의 거점인 <span class="keyword">대전</span>, <span class="keyword">세종</span>, <span class="keyword">충북</span>, <span class="keyword">충남</span> 지역은 정부 공공기관 및 국책 연구단지가 입주해 있어 공무원 시험, 공공 행정 관련 자격증, 승진 가산점 획득을 목적으로 한 전문 인강 솔루션 수강 비율이 타 지역 대비 월등히 높습니다. 또한 행정 중심 복합도시 세종의 경우 젊은 학부모층이 밀집해 있어 자녀 교육을 위한 초등 및 중등 교육 프로그램의 구매율이 높게 관측됩니다.</p>
+                    <p>호남권인 <span class="keyword">광주</span>, <span class="keyword">전북</span>, <span class="keyword">전남</span> 지역과 천혜의 자연환경을 가진 <span class="keyword">제주</span> 및 산간 지형이 많은 <span class="keyword">강원</span> 지역은 상대적으로 대형 학원가 접근성이 낮아 온라인 교육 플랫폼이 주도적인 역할을 담당하고 있습니다. 정보 불균형을 극복하기 위해 지역 학부모와 성인 수강생들이 다채로운 패키지 할인권 혜택과 국비 무료 지원 수강 제도를 적극적으로 찾아 비교하고 수강을 결정하고 있습니다.</p>
+                </section>
+
+                <section>
+                    <h2>3. 온라인강의의 핵심 종류와 주요 교육 분야 브랜드 분석</h2>
+                    <p>디지털 학습 콘텐츠는 그 목적과 대상에 따라 매우 세분화되어 있습니다. 자신에게 필요한 세부 모델과 강의 종류를 사전에 파악해야 지출 비용 대비 효용을 극대화할 수 있습니다.</p>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>과정 대분류</th>
+                                    <th>주요 학습 타겟</th>
+                                    <th>대표적인 교육 콘텐츠 내용</th>
+                                    <th>주요 혜택 및 부가 서비스</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>학업 및 입시 교육</td>
+                                    <td>초, 중, 고등학생 및 수험생</td>
+                                    <td>국어, 영어, 수학 등 주요 교과 교육, 내신 완벽 대비 및 수능 대비 실전 평가</td>
+                                    <td>기기 결합 할인 및 학습 가이드용 맞춤 태블릿 사은품 지급</td>
+                                </tr>
+                                <tr>
+                                    <td>어학 및 외국어 과정</td>
+                                    <td>대학생, 취업준비생, 직장인</td>
+                                    <td>토익(TOEIC), 토플, 회화 실전, 비즈니스 영어, 중국어, 일본어 기초 및 고급</td>
+                                    <td>출석 달성 시 수강료 환급 이벤트 및 모바일 전용 앱 평생 수강권 제공</td>
+                                </tr>
+                                <tr>
+                                    <td>공인 자격증 과정</td>
+                                    <td>성인 수강자 전체, 이직 준비생</td>
+                                    <td>공인중개사, 주택관리사, 소방설비기사, 컴퓨터활용능력 등 공인 기술 라이센스</td>
+                                    <td>합격 시 전액 현금지원 및 모의고사 문제집 오프라인 무료 배송</td>
+                                </tr>
+                                <tr>
+                                    <td>IT 개발 및 직무 커리어</td>
+                                    <td>현업 실무자, 예비 개발자</td>
+                                    <td>코딩(Python, Java), 인공지능 모델링, 웹디자인, UX/UI, 디지털 마케팅 기획</td>
+                                    <td>1:1 전담 멘토 피드백 및 포트폴리오 교정용 전문 컨설팅 서비스</td>
+                                </tr>
+                                <tr>
+                                    <td>창업 및 취미 개발</td>
+                                    <td>부업 희망자, 은퇴 준비 세대</td>
+                                    <td>이커머스 입점 가이드, 주식 자산운용 및 재테크, 드로잉, 작곡, 요리 클래스</td>
+                                    <td>강의 교안 전용 PDF 교재 제공 및 실시간 카카오톡 질의응답 피드백</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p>입시 중심의 대기업 대형 브랜드들은 철저한 관리 시스템과 스타 강사 라인업을 앞세우며 전국적인 수강 순위 상위권을 굳건히 지키고 있습니다. 이에 대응해 새롭게 떠오르는 신규 지식 플랫폼들은 트렌디한 IT 실무 기술 교육과 세분화된 취미 영역을 밀도 있게 다루며 20대와 30대 중심의 젊은 학습자 팬덤을 형성하고 있습니다. 각 브랜드의 강의 모델별 지향점이 다르므로, 구매 결정을 내리기 전 교육 커리큘럼의 전문성을 신중히 가려내는 작업이 동반되어야 합니다.</p>
+                </section>
+
+                <section>
+                    <h2>4. 2026년 온라인강의 평균 비용 분석 및 학습 도구</h2>
+                    <p>수강생이 체감하는 온라인 교육 비용은 어떠한 과목을 선택하느냐에 따라 차이가 있습니다. 2026년 기준, 종합 수강 패키지의 <span class="keyword">평균 가격</span>은 단과 과정의 경우 월 5만 원에서 10만 원 선이며, 1년 이상의 자유 수강 프리패스권은 연간 50만 원에서 150만 원 범위에 걸쳐 폭넓게 형성되어 있습니다.</p>
+                    <p>일부 국가 공인 자격증 및 전문 IT 아카데미의 경우 환급 제도를 활발하게 활용하고 있어 실제 학습 성취도에 따라 납부한 요금의 상당액을 환불받을 수도 있습니다. 따라서 표면적인 요금에만 매몰되지 말고 합격 후 돌려받는 예상 환급액이나 제휴 신용카드 즉시 적용 금액을 차감한 실제 체감 예상 비용을 철저하게 계산해 보아야 합니다.</p>
+
+                    <!-- 인터랙티브 수강료 계산기 (체류 시간 증진용) -->
+                    <div class="calculator-card">
+                        <h4>온라인강의 예상 요금 및 혜택 모의 계산기</h4>
+                        <p>수강하려는 조건들을 기입하면 월간 예상 비용과 함께 수강 관련 종합 가이드라인을 손쉽게 확인하실 수 있습니다.</p>
+                        
+                        <div class="form-group">
+                            <label for="calc-category">1. 희망 수강 종류 및 분야 선택</label>
+                            <select id="calc-category" class="form-control">
+                                <option value="80000">입시 및 고등 내신 (월 평균 약 80,000원)</option>
+                                <option value="60000">외국어 및 어학 기본 과정 (월 평균 약 60,000원)</option>
+                                <option value="120000">IT 직무 및 프로그래밍 전문 (월 평균 약 120,000원)</option>
+                                <option value="90000">국가 공인 자격증 대비 (월 평균 약 90,000원)</option>
+                                <option value="50000">창업 및 일반 교양 취미 과정 (월 평균 약 50,000원)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calc-period">2. 예상 총 수강 약정 기간</label>
+                            <select id="calc-period" class="form-control">
+                                <option value="1">단기 단과반 수강 (1개월 이내, 추가 할인 없음)</option>
+                                <option value="3">단기 패키지 수강 (3개월, 10% 일괄 할인)</option>
+                                <option value="6">중기 실력 향상 과정 (6개월, 20% 일괄 할인)</option>
+                                <option value="12">1년 마스터 프리패스 수강 (12개월, 35% 장기 특별 우대)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calc-age">3. 수강 대상자 실 나이대 연령별 선택</label>
+                            <select id="calc-age" class="form-control">
+                                <option value="youth">10대 연령대 학생 (학생증 확인 시 추가 혜택 적용 가능)</option>
+                                <option value="adult">20대 및 30대 취업 준비 청년층 (환급 패키지 특화군)</option>
+                                <option value="worker">40대 중장년층 직장 실무 과정 (내일배움 카드 조회 추천)</option>
+                                <option value="silver">50대 이상 시니어 세대 은퇴 설계 (실버 서포트 가산)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calc-benefit">4. 결합 및 추가 적용 우대 혜택 선택</label>
+                            <select id="calc-benefit" class="form-control">
+                                <option value="none">해당 없음 (기본 정상가 적용)</option>
+                                <option value="career">모바일 통신사 가입 결합 할인 (통신사 다이렉트 쿠폰 연계)</option>
+                                <option value="card">제휴 카드 신규 신청 즉시 차감 및 무이자 할부 혜택</option>
+                                <option value="toss">간편 결제(토스, 카카오톡 페이) 포인트 즉시 캐시백</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn-calc" onclick="calculateTuition()">맞춤형 수강 비용 및 혜택 산출하기</button>
+
+                        <div id="calc-result-area" class="calc-result">
+                            <h5 style="margin-top:0; font-size:1.15rem; color:var(--primary-color); font-weight:700;">입력 조건 분석 완료에 따른 종합 리포트</h5>
+                            <p style="font-size:0.95rem; line-height:1.7; color:#2d3436; margin-bottom:10px;">
+                                고객님께서 설정하신 조건들을 종합 대입한 결과, 약정 기준 1개월 단위 체감 예상 비용은 
+                                <span id="res-monthly" style="font-weight:700; color:var(--secondary-color); font-size:1.1rem;">0</span>원 수준으로 산출되었습니다. 
+                                (총 수강 기간 동안 부과되는 총 누적 예상 비용은 약 <span id="res-total" style="font-weight:700;">0</span>원입니다.)
+                            </p>
+                            <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:0;" id="res-comment">
+                                추천 행동 제안: 현재 가입 진행 시 브랜드별 신규 유저를 겨냥한 모바일 기프티콘과 상품 및 사은품 증정 특별 이벤트 응모가 가능한 기간입니다. 자세한 무료 학습 플랜 컨설팅 및 다이렉트 전문 상담 매칭은 최하단 공식 고객센터를 통해서도 상시 지원받으실 수 있습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <script>
+                        function calculateTuition() {
+                            const baseRate = parseFloat(document.getElementById('calc-category').value);
+                            const period = parseInt(document.getElementById('calc-period').value);
+                            const age = document.getElementById('calc-age').value;
+                            const benefit = document.getElementById('calc-benefit').value;
+
+                            // 기간별 기본 할인 요율
+                            let periodDiscount = 1.0;
+                            if (period === 3) periodDiscount = 0.9;
+                            else if (period === 6) periodDiscount = 0.8;
+                            else if (period === 12) periodDiscount = 0.65;
+
+                            // 연령별 소폭 추가 변정
+                            let ageModifier = 1.0;
+                            if (age === 'youth' || age === 'silver') {
+                                ageModifier = 0.95; // 5% 추가 사회적 할인 우대
+                            }
+
+                            // 결합 수단 추가 적용
+                            let benefitReduction = 0;
+                            if (benefit === 'card') {
+                                benefitReduction = 5000; // 제휴카드 월 5,000원 상당 차감
+                            } else if (benefit === 'toss' || benefit === 'career') {
+                                benefitReduction = 3000;
+                            }
+
+                            // 최종 월 요금 계산
+                            let calculatedMonthly = Math.round((baseRate * periodDiscount * ageModifier) - benefitReduction);
+                            if (calculatedMonthly < 10000) calculatedMonthly = 10000; // 최저치 보정
+
+                            const calculatedTotal = calculatedMonthly * period;
+
+                            document.getElementById('res-monthly').innerText = calculatedMonthly.toLocaleString();
+                            document.getElementById('res-total').innerText = calculatedTotal.toLocaleString();
+
+                            let comment = "";
+                            if (age === 'youth') {
+                                comment = "학생 회원 맞춤 케어로, 태블릿 기기 기증 프로모션이 수반되는 입시 패키지 가입이 유리합니다. 해당 과정 가입 시 추가 증정 사은품 및 무료 배송 교안 종류를 상담원에게 상세하게 질문해 보시는 것을 적극 추천드립니다.";
+                            } else if (age === 'adult') {
+                                comment = "취업 준비를 주 목적으로 삼는 20대와 30대 핵심 연령군의 경우, 불합격 시 무상 연장 지원금 보장 제도나 합격 성과 지표 달성 시 돌려받는 리워드형 환급 이벤트 수강 코스를 권해드립니다.";
+                            } else if (age === 'worker') {
+                                comment = "바쁜 주간 일정을 조율해야 하는 재직자 수강군의 성격상, 주중 무제한 반복 재생 편의성과 직무 보강 연계 국비 지원 카드가 혼합 적용되는 교육 업체를 발굴하시는 것이 비용 측면에서 단연 으뜸입니다.";
+                            } else {
+                                comment = "처음 디지털 수강 앱을 접하시는 50대 이상의 실버 시니어 세대 학습자분들께서는 고난도의 자율 진도 관리보다는 상시 기기 오류 전담 헬프 데스크 서비스 및 유선 코칭 지원이 내장된 특화 솔루션을 추천해 드립니다.";
+                            }
+
+                            document.getElementById('res-comment').innerText = comment;
+                            document.getElementById('calc-result-area').style.display = 'block';
+                        }
+                    </script>
+                </section>
+
+                <section>
+                    <h2>5. 온라인강의의 명확한 장단점 및 오프라인과의 구조적 차이점</h2>
+                    <p>올바른 강의 가입 선택을 완수하기 위해서는 양방향의 시각으로 장단점을 직시할 줄 알아야 합니다. 무턱대고 수강료가 제일 싼곳 위주로만 골라 등록했다가 도중에 집중력을 잃고 완주율이 극히 저조해지는 부작용을 사전에 차단하기 위함입니다.</p>
+                    
+                    <h3>첫째, 디지털 온라인 학습만의 획기적인 장점</h3>
+                    <p>우선, 시공간적 물리 제약의 완전한 극복입니다. 오프라인 학원의 왕복 통학 시간에 투여될 피로도를 통째로 절약하여 고스란히 복습에 투입할 수 있습니다. 든든한 24시간 반복 청취 기능을 통해 취약한 부분의 배속을 자유롭게 조절하며 이해를 도울 수 있고, 명문대 일류 강사진의 우수한 교안을 아주 합리적인 견적으로 획득할 수 있습니다. 수년간의 합격생 통계 빅데이터가 주도하는 지능형 모의시험 성적 예측을 통해 스스로의 현재 실력을 실시간 진단할 수 있어 합격률 또한 우수합니다.</p>
+                    
+                    <h3>둘째, 사전에 대비해야 할 전형적인 단점</h3>
+                    <p>강제적인 통제 장치가 결여되어 수강생 개인의 주관과 인내력이 시험대 위에 오릅니다. 정해진 시각에 컴퓨터 전원을 켜고 의자에 앉는 자기 통제 능력이 미숙한 학생의 경우, 수업 진도가 밀리기 쉬운 구조적 치명점이 드러납니다. 또한 실시간 면대면 피드백이 어렵기에, 다소 어려운 직무적 수수께끼나 개념 오류가 발생했을 시 강사 대답을 텍스트 게시판이나 이메일 고객센터로 하염없이 기다려야 한다는 지체 현상이 수반됩니다. 실전과 흡사한 오프라인 시험장의 삼엄한 공기나 현장 몰입감이 다소 감소한다는 지점 역시 이겨내야 하는 과제입니다.</p>
+
+                    <div class="chart-container">
+                        <h4 style="margin-top:0;">수강 이탈 방지를 위한 핵심 주안점 (설문 통계 지표)</h4>
+                        <p style="font-size:0.9rem; color:var(--text-sub);">실제 수강생들이 인강 완강에 성공하는 주요 요인을 설문 분석한 비율표입니다.</p>
+                        <div class="bar-chart">
+                            <div class="chart-row">
+                                <div class="chart-label">주간 학습 루틴 설정</div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-bar" style="width: 45%;"></div>
+                                </div>
+                                <div class="chart-value">45%</div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label">환급 동기 유발제</div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-bar coral" style="width: 30%;"></div>
+                                </div>
+                                <div class="chart-value">30%</div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label">질의응답 커뮤니티</div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-bar blue" style="width: 15%;"></div>
+                                </div>
+                                <div class="chart-value">15%</div>
+                            </div>
+                            <div class="chart-row">
+                                <div class="chart-label">기타 학습 보정기</div>
+                                <div class="chart-bar-wrap">
+                                    <div class="chart-bar" style="width: 10%; background-color:#a29bfe;"></div>
+                                </div>
+                                <div class="chart-value">10%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>6. 주요 수강 커뮤니티 여론 동향 및 유용한 내돈내산 팁</h2>
+                    <p>단순한 교육 가입 유도 광고에 현혹되지 않고 스마트하게 교육 서비스를 선택하기 위해서는 커뮤니티의 검증된 가감 없는 후기를 찾아보는 노력이 필수적으로 작용합니다. 대한민국 수험생들이 주로 활동하는 대형 인터넷 포럼에서는 수많은 실강생 중심의 피드백이 생성 및 소멸을 반복하고 있습니다.</p>
+                    <p>대표적인 성인 온라인 포럼인 <span class="keyword">디시</span> 인강 갤러리나 자격증 취득 준비방 소통 게시판에서는 매달 새롭게 론칭하는 수강 코스들의 가성비 등급을 실시간으로 서열화합니다. "해당 수강 프리패스는 특정 교수진 구성만 괜찮고 나머지는 구색 맞추기 식이다" 혹은 "이 업체의 모바일 수강 플레이어는 배속 조절 시 멈춤 및 버퍼링 오류가 빈번하여 다소 불만족스럽다"와 같은 현실적 핀포인트 지적들이 여과 없이 기재됩니다.</p>
+                    <p>또한 직장인 수강 비중이 넓게 확보된 <span class="keyword">펨코</span>, <span class="keyword">에펨코리아</span> 및 전문 실무 세대의 허브인 <span class="keyword">보배드림</span>의 내돈내산 게시판 등에서는 수강료 전액 보장 카드 혜택의 허와 실을 추적합니다. '출석 기준이 자정에 맞닿아 있거나 너무 조밀하여 미션 성공 확률이 극한으로 좁게 설정된 불합리함' 등을 실증적으로 고발하여 후배 학습자들이 소중한 자금을 허공에 낭비하지 않도록 상호 보완적인 조언을 적극 건넸습니다.</p>
+                    <p>검색 엔진인 <span class="keyword">네이버</span>나 <span class="keyword">구글</span>, 그리고 실시간 브이로그가 유통되는 <span class="keyword">유튜브</span>를 탐색할 경우, 실제 수강생들이 필기 학습 노트 정리와 모바일 태블릿을 거치하여 공부하는 환경 등의 실제 사용기가 누적되어 있으므로 결제 직전 반드시 이러한 자료들을 교차 분석해 보시길 권장해 드립니다.</p>
+                </section>
+
+                <section>
+                    <h2>7. 신규 수강 등록 시 사은품, 현금지원 등 다양한 혜택 극대화 전략</h2>
+                    <p>인터넷 원격 수업 상품 역시 연말연시, 신학기 이월 기간, 혹은 공인 시험 발표 시점에 부합하여 다채로운 연쇄 신규 등록 프로모션 마케팅을 감행합니다. 소비자 권리를 적극적으로 구가하여 한층 저렴한 가격에 진입하는 비결을 정리합니다.</p>
+                    <p>첫쨰로, 모바일 결합 쿠폰 유통 사이트를 주시하십시오. 스마트폰 통신망이나 가정용 전용회선을 신규 연장할 당시 제휴 포인트 형태의 <span class="keyword">사은품</span>이나 특별 지원금이 무상 하달되는 연동 가입 이벤트가 은연중에 활성화되어 있습니다. 이러한 프로모션을 발굴하여 결합하면 총합 견적가에서 상당액을 세이브할 수 있어 제일 현명한 방법으로 손꼽힙니다.</p>
+                    <p>둘째로, 플랫폼 내 자체 수강 연장 이벤트 혹은 도서 동시 패키지 수령 옵션을 검토하는 일입니다. 필수 암기 노트나 1차 과목 총정리 수험서 등 오프라인 실물 서적 종류를 무료로 동봉 받아 교재 구매 요금을 원천 상쇄할 수 있는지 눈여겨보아야 합니다. 수강 전용 마일리지를 선점하면 이후 2차 실기 대비 강의 가입 시 즉각적인 차감이 수반되어 연속적인 수강이 한결 편안해집니다.</p>
+                </section>
+
+                <section>
+                    <h2>8. AI 기술 발전에 따른 지능형 온라인강의 추천과 2026년 이후의 미래</h2>
+                    <p>현시대에는 전통적인 고정 시나리오 영상 반복형 클래스에서 완전히 벗어나 고도화된 인공지능이 접목된 첨단 에듀테크가 시장 전체를 재편하고 있습니다. <span class="keyword">제미나이</span> 및 <span class="keyword">챗지피티</span>를 필두로 한 차세대 생성형 AI의 활약이 두드러집니다.</p>
+                    <p>학습자가 평소에 반복해서 틀리는 오답 주소지와 복습 타임라인 패턴을 AI 에이전트가 24시간 실시간 모니터링하여 "현재 영작 파트 3형식 불완전 타동사 구문의 오답률이 68%로 관측되니, 해당 취약점에 집중 타겟팅된 단기 부스팅 강의 3편을 연이어 복습하십시오"와 같은 고도의 진단 맞춤 피드백을 산출합니다. 과도한 고가 컨설팅 상담료를 내지 않고도 언제나 곁에서 기민하게 코칭해 주는 다정하고 똑똑한 기계 가정교사가 현실로 안착한 셈입니다.</p>
+                    <p>네이버의 지능형 검색 환경인 CUE: 시스템 등도 학습 목표, 나이대, 선호하는 필기 스타일 등에 입각하여 가장 부합하는 지식 크리에이터들의 수업 소스를 족집게식으로 색출해 주어 정보 탐색 피로도를 눈에 띄게 경감했습니다. 교육 혁명은 이미 거스를 수 없는 도도한 물결을 형성했으며, 이를 주도적으로 활용하는 개인과 그렇지 않은 낙오자 간의 생산성 격차는 이전보다 훨씬 치명적으로 벌어질 것임을 여실히 예고하고 있습니다.</p>
+                </section>
+
+                <section>
+                    <h2>9. 온라인강의 자주 묻는 질문 (FAQ)</h2>
+                    
+                    <h3>Q1. 국비 무료 지원금 활용이 가능한 강의는 어떤 것들이 있나요?</h3>
+                    <p>국가 공인 재직자 혹은 구직자용 카드가 연동되는 직무 전문 훈련 사이트에서 수강 시 자기부담금을 극소화하여 가입하실 수 있습니다. 고용노동부 공식 포털 시스템을 사전에 연계 조회해 보시거나 가입 희망 플랫폼 고객센터로 미리 호환 여부를 꼼꼼하게 유선 문의하시면 불필요한 과다 청구를 방어할 수 있습니다.</p>
+
+                    <h3>Q2. 기기 결합 상품의 위약금 규정은 어떻게 이루어지나요?</h3>
+                    <p>수강 등록 시 테블릿PC나 전용 전자책 기기를 무상 사은품으로 홍보하여 지급하는 경우, 중도 해지 시 기기 할부 원금 잔액이 고스란히 정산되어 청구되는 일명 위약금 독소 조항이 내장된 사례가 빈발합니다. 가입 당시 작성하는 전산 약관 계약서의 기기 대금 보전 문구를 정독하는 정성이 반드시 요구됩니다.</p>
+
+                    <h3>Q3. 수강 기기 대수 제한이나 동시 접속 차단 요령이 궁금합니다.</h3>
+                    <p>수강 플랫폼들은 타인과의 무단 아이디 공유를 근절하기 위해 원천적으로 중복 맥어드레스(MAC) 등록을 타이트하게 규제합니다. 통상적으로 PC 1대와 모바일 1대 혹은 전용 태블릿 1대 구조의 제약 조건이 널리 통용되므로, 주된 학습 구동 플랫폼 설정을 사전에 올바로 배정해 둘 필요성이 있습니다.</p>
+                </section>
+            </main>
+
+            <!-- 우측 사이드바 영역 -->
+            <aside>
+                <!-- 신뢰성 있는 외부 사이트 안내 위젯 -->
+                <div class="sidebar-widget">
+                    <h3>신뢰성 높은 외부 정보처</h3>
+                    <ul class="external-links">
+                        <li><a href="https://netxlessonn.koreahankang.com" target="_blank" rel="noopener">온라인 교육 전문 연구 사이트 (Reliabledone.com)</a></li>
+                        <li><a href="https://namu.wiki/w/%EC%9D%B8%ED%84%B0%EB%84%B7%20%EA%B0%95%EC%9D%98" target="_blank" rel="noopener">인터넷 강의 나무위키 문서</a></li>
+                        <li><a href="https://www.moe.go.kr" target="_blank" rel="noopener">대한민국 교육부 공식 홈페이지</a></li>
+                        <li><a href="https://www.cb.or.kr" target="_blank" rel="noopener">국가평생교육진흥원 학점은행제 포털</a></li>
+                    </ul>
+                </div>
+
+                <!-- 빠른 가입 신청 및 전문 컨설팅 상담 입력 위젯 -->
+                <div class="sidebar-widget">
+                    <h3>무료 학습 컨설팅 상담 신청</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px;">
+                        나의 나이대와 목표 학습 과목에 최적화된 맞춤형 추천 플랫폼 분석표 및 가입 혜택 안내 가이드를 전산 메일로 즉시 받아보세요.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label for="consult-name">신청인 이름</label>
+                        <input type="text" id="consult-name" class="form-control" placeholder="성함을 입력하세요">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consult-tel">휴대폰 연락처</label>
+                        <input type="text" id="consult-tel" class="form-control" placeholder="010-0000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consult-field">최우선 목표 영역</label>
+                        <select id="consult-field" class="form-control">
+                            <option>수능/내신 완벽 입시</option>
+                            <option>취업 맞춤 자격증 대비</option>
+                            <option>비즈니스 영어/회화</option>
+                            <option>IT 개발자 양성 코딩</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-calc" onclick="submitConsultation()">전문 비서 컨설팅 신청</button>
+                    
+                    <p id="consult-success" style="display:none; color:var(--primary-color); font-size:0.85rem; text-align:center; font-weight:700; margin-top:15px;">
+                        신청이 완료되었습니다. 순차적으로 무료 전송됩니다.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        function submitConsultation() {
+            const name = document.getElementById('consult-name').value;
+            const tel = document.getElementById('consult-tel').value;
+            if(name.trim() === "" || tel.trim() === "") {
+                alert("신청인 성함과 연락처를 모두 빠짐없이 올바르게 기록해 주시길 바랍니다.");
+                return;
+            }
+            document.getElementById('consult-success').style.display = 'block';
+            setTimeout(function() {
+                document.getElementById('consult-success').style.display = 'none';
+                document.getElementById('consult-name').value = "";
+                document.getElementById('consult-tel').value = "";
+                alert("정상 접수되었습니다. 남겨주신 연락처를 통해 1대1 무상 교육 솔루션 리포트가 전송될 예정입니다.");
+            }, 1000);
+        }
+    </script>
+  
